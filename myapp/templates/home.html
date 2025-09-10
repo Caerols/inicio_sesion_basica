@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <h1>Home</h1>
+  {% if usuario %}
+    <p>Estás logueado como <strong>{{ usuario }}</strong>.</p>
+    <p>Ir a <a href="{% url 'welcome' %}">Welcome</a></p>
+  {% else %}
+    <p>Bienvenido. Por favor 
+      <a href="{% url 'login' %}">inicia sesión</a>
+      o 
+      <a href="{% url 'register' %}">regístrate</a>.
+    </p>
+  {% endif %}
+{% endblock %}
